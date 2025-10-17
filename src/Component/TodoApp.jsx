@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Plus, Check, Circle, CheckCircle2, Edit2, X, Settings, Camera, Clock, Sparkles, ChevronDown, ChevronUp, Trash2 } from 'lucide-react';
-import Profile from './Profile';
 
 export default function TodoApp() {
   const loadFromMemory = (key, defaultValue) => {
@@ -35,11 +34,11 @@ export default function TodoApp() {
   const TodoYear = new Date().getFullYear()
   
   const [user, setUser] = useState(() => loadFromMemory('user', {
-    name: 'John Doe',
-    email: 'john@example.com',
-    avatar: 'JD',
+    name: 'Inter Your Name',
+    email: ' yourgmail@example.com ',
+    avatar: 'P',
     avatarImage: null,
-    joinedDate: 'Jan 2025'
+    joinedDate: ''
   }));
   const [showProfile, setShowProfile] = useState(false);
   const [isEditingProfile, setIsEditingProfile] = useState(false);
@@ -234,14 +233,14 @@ export default function TodoApp() {
         <li>
           <button 
             onClick={() => setShowProfile(true)}
-            className="is-drawer-close:tooltip is-drawer-close:tooltip-right gap-3 flex items-center justify-center " 
+            className="is-drawer-close:tooltip is-drawer-close:tooltip-right gap-3 flex items-center justify-center profilepic " 
             data-tip="Profile"
           >
             <div className="relative inline-block mb-4">
                 {user.avatarImage ? (
                   <img src={user.avatarImage} alt="Profile" className="w-[40px] h-[40px] rounded-full object-cover shadow-lg" />
                 ) : (
-                  <div className="w-[40px] h-[40px] bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white text-3xl font-bold shadow-lg">
+                  <div className="w-[40px] h-[40px] bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white text-[20px] font-bold shadow-lg">
                     {user.avatar}
                   </div>
                 )}
@@ -264,7 +263,7 @@ export default function TodoApp() {
         <li>
           <button 
             onClick={() => setShowHistory(true)}
-            className="is-drawer-close:tooltip is-drawer-close:tooltip-right mt-8 flex items-center justify-center gap-3 bg-transparent " 
+            className="is-drawer-close:tooltip is-drawer-close:tooltip-right mt-8 flex items-center justify-center gap-3 bg-transparent historyitm " 
             data-tip="History"
           >
             <Clock size={20} />

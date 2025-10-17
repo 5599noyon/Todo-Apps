@@ -1,2 +1,10 @@
 @import "tailwindcss";
 @plugin "daisyui";
+
+.profilepic {
+     transform: translateX(-10px);
+}
+
+.historyitm {
+     transform: translateX(-10px);
+}
